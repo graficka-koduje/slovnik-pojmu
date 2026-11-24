@@ -106,7 +106,7 @@ function book(x,y,w,h,cls){return `<rect x="${x}" y="${y}" width="${w}" height="
 */
 const P = [
 /* --- Téma 1 --- */
-{id:"pismova-osnova",t:"Písmová osnova",e:"Pomyslné vodorovné linky, na kterých stojí písmena v řádku. Patří k nim účaří, střední výška a horní a dolní dotažnice.",k:[[1,"Písmová osnova"]],
+{id:"pismova-osnova",t:"Písmová osnova",e:"Soustava vodorovných linií, které určují proporce kresby písma. Patří k nim účaří, střední výška a horní a dolní dotažnice.",k:[[1,"Písmová osnova"]],
  i:`<line x1="6" y1="22" x2="114" y2="22" class="lt sc"/><line x1="6" y1="36" x2="114" y2="36" class="lt sm"/><line x1="6" y1="58" x2="114" y2="58" style="stroke:#333;stroke-width:2"/><line x1="6" y1="70" x2="114" y2="70" class="lt sy"/><text x="18" y="58" font-size="48" class="se k">Hxg</text>`},
 {id:"ucari",t:"Účaří",e:"Linka, na které stojí písmena. Spodní výběžky písmen g, p, y sahají pod ni.",k:[[1,"Názvy částí osnovy"]],
  i:`<text x="14" y="54" font-size="44" class="se k">agy</text><line x1="6" y1="54" x2="114" y2="54" style="stroke:#e5007d;stroke-width:3"/><text x="88" y="70" class="t">účaří</text>`},
@@ -132,7 +132,7 @@ const P = [
  i:`<rect x="8" y="30" width="104" height="22" class="pa" style="fill:#dff0fa;stroke:#00a3e0"/>${Array.from({length:13},(_,n)=>`<line x1="${12+n*8}" y1="30" x2="${12+n*8}" y2="${n%12==0?50:40}" class="lt"/>`).join("")}<text x="60" y="68" text-anchor="middle" class="t">12 pt = 1 pica</text>`},
 {id:"ctvercik",t:"Čtverčík",e:"Čtverec, jehož strana je stejně velká jako velikost písma. Písmo 10 bodů má čtverčík 10 × 10 bodů. Používá se na odsazení.",k:[[1,"Výpočty z písemky"]],
  i:`<rect x="38" y="12" width="44" height="44" class="w" style="stroke:#e5007d;stroke-width:2.5"/><text x="60" y="49" text-anchor="middle" font-size="38" class="se k">M</text><text x="60" y="72" text-anchor="middle" class="t">10 b × 10 b</text>`},
-{id:"odstavcova-zarazka",t:"Odstavcová zarážka",e:"Odsazení prvního řádku odstavce. Obvykle je velká jeden čtverčík.",k:[[1,"Výpočty z písemky"]],
+{id:"odstavcova-zarazka",t:"Odstavcová zarážka",e:"Odsazení prvního řádku odstavce. Bývá velká 1–3 čtverčíky (v předpisu sazby se píše v mm).",k:[[1,"Výpočty z písemky"]],
  i:`<rect x="16" y="16" width="12" height="12" class="m" opacity=".5"/><line x1="30" y1="22" x2="104" y2="22" class="ln"/>${lines(16,34,88,4,10,'ln')}`},
 {id:"proklad",t:"Meziřádkový proklad",e:"Vzdálenost od účaří jednoho řádku k účaří dalšího řádku. Obvykle je to velikost písma × 1,2. Zápis 10/12 znamená písmo 10 bodů a proklad 12 bodů.",k:[[1,"Výpočty z písemky"],[4,"Zalomení odstavce, písmo a proklad"]],
  i:`<text x="10" y="32" font-size="20" class="se k">Řádek</text><text x="10" y="62" font-size="20" class="se k">Řádek</text><line x1="8" y1="32" x2="80" y2="32" class="lt sm"/><line x1="8" y1="62" x2="80" y2="62" class="lt sm"/><line x1="92" y1="32" x2="92" y2="62" class="ln sm"/><path d="M88 37l4-5 4 5M88 57l4 5 4-5" class="ln sm"/><text x="98" y="51" class="t">12</text>`},
@@ -170,7 +170,7 @@ const P = [
  i:`${[0,1,2].map(n=>`<rect x="${10+n*26}" y="16" width="22" height="30" class="w"/>${lines(14+n*26,24,14,3,6,'lt')}`).join("")}<rect x="88" y="16" width="22" height="30" class="w" style="stroke:#e5007d;stroke-width:2"/><text x="99" y="60" text-anchor="middle" class="ts">prázdná</text>`},
 {id:"maketa",t:"Maketa",e:"Model budoucí tiskoviny. Ukáže rozměr, pořadí stran a vzhled. Barvy se podle ní nekontrolují.",k:[[2,"Maketa"],[5,"Maketa × náhled × nátisk"]],
  i:`<path d="M60 18l-36-6v54l36 6z" class="w"/><path d="M60 18l36-6v54l-36 6z" class="w"/><text x="42" y="44" text-anchor="middle" class="t">2</text><text x="78" y="44" text-anchor="middle" class="t">3</text>`},
-{id:"spadavka",t:"Spadávka",e:"Přesah obrázku nebo barevné plochy za okraj stránky, obvykle 3 mm. Po ořezu tak nezůstane bílý proužek.",k:[[2,"Co musím znát, než začnu montovat"],[5,"Co musím vědět, než začnu montovat"],[7,"Krok 3"]],
+{id:"spadavka",t:"Spadávka",e:"Přesah obrázku nebo barevné plochy za okraj stránky, obvykle 3–5 mm. Po ořezu tak nezůstane bílý proužek.",k:[[2,"Co musím znát, než začnu montovat"],[5,"Co musím vědět, než začnu montovat"],[7,"Krok 3"]],
  i:`<rect x="26" y="8" width="68" height="64" class="c" opacity=".75"/><rect x="32" y="14" width="56" height="52" class="ds" style="stroke:#e5007d;stroke-width:2"/><text x="60" y="44" text-anchor="middle" class="t" style="fill:#fff">3 mm</text>`},
 {id:"cisty-format",t:"Čistý a hrubý formát",e:"Čistý formát je konečná velikost tiskoviny po ořezu. Hrubý formát je větší o spadávku a o přídavek na ořez.",k:[[5,"Formáty: čistý, hrubý, superhrubý"],[7,"Krok 3"]],
  i:`<rect x="14" y="6" width="92" height="68" class="ds"/><rect x="26" y="16" width="68" height="48" class="w" style="stroke-width:2.2"/><text x="60" y="44" text-anchor="middle" class="t">čistý</text><text x="60" y="13" text-anchor="middle" class="ts">hrubý</text>`},
@@ -278,7 +278,7 @@ const P = [
  i:`<path d="M26 14h12v6h6v6h6v12h-6v6h-6v6h-12v-6h-6v-6h-6v-12h6v-6h6z" class="m"/><text x="32" y="72" text-anchor="middle" class="ts">bitmapa</text><circle cx="88" cy="34" r="20" class="c"/><text x="88" y="72" text-anchor="middle" class="ts">vektor</text>`},
 
 /* --- Témata 5, 6: RIP, rastr, výtažky --- */
-{id:"rip",t:"RIP",e:"Program, který převede tiskové PDF na tiskové body. Rozdělí barvy na výtažky (separace) a zrastruje je. Podle těchto dat se pak osvítí tisková deska.",k:[[5,"RIP a výstup na tiskovou formu"],[6,"Elektronický bod a rozlišení osvitu"]],
+{id:"rip",t:"RIP",e:"Program, který převede tiskové PDF na tiskové body. Rozdělí barvy na výtažky (separace) a zrastruje je. Nastavuje se v něm počet separací, typ rastrování (AM, FM), lpi a tvar bodu. Podle těchto dat se pak osvítí tisková deska.",k:[[5,"RIP a výstup na tiskovou formu"],[6,"Elektronický bod a rozlišení osvitu"]],
  i:`<rect x="6" y="22" width="26" height="34" class="w"/><text x="19" y="43" text-anchor="middle" class="ts">PDF</text><path d="M34 39h8" class="ln"/><rect x="44" y="26" width="32" height="26" rx="4" class="k"/><text x="60" y="43" text-anchor="middle" class="t" style="fill:#fff">RIP</text><path d="M78 39h8" class="ln"/>${dotsAM(92,28,4,4,7,1,3,'k')}`},
 {id:"ctp",t:"CtP a CtF",e:"CtP (Computer to Plate): laser osvítí tiskovou desku přímo z počítače. CtF (Computer to Film): starší způsob, kdy se nejdřív osvítí film.",k:[[5,"Z RIPu na desku"],[10,"Tiskové desky a CtP"]],
  i:`<rect x="20" y="8" width="30" height="16" rx="3" class="k"/><path d="M35 24l18 34" class="ln sr" style="stroke-width:2.5"/><rect x="14" y="58" width="92" height="10" class="g"/><rect x="50" y="58" width="22" height="10" class="c" opacity=".6"/><text x="80" y="20" class="t">laser</text>`},
