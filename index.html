@@ -342,7 +342,7 @@ const P = [
 /* --- Témata 6, 8, 9, 10: barvy --- */
 {id:"rgb",t:"RGB (aditivní míchání)",e:"Barvy ze světla: červená, zelená a modrá. Když se všechna tři světla sečtou, vznikne bílá. Používá se na monitorech a mobilech.",k:[[8, "Dva světy: sčítání světla a odčítání barev", "#modely"], [9, "Aditivní míchání barev (RGB)", "#a-aditivni"], [16, "RGB – popis", "#a2"], [16, "Aditivní míšení (RGB)", "#a5"]],
  i:`<rect x="20" y="2" width="80" height="76" rx="8" class="k"/><g style="mix-blend-mode:screen"><circle cx="50" cy="32" r="18" fill="#ff0000"/><circle cx="70" cy="32" r="18" fill="#00ff00"/><circle cx="60" cy="50" r="18" fill="#0000ff"/></g>`},
-{id:"cmyk",t:"CMYK (subtraktivní míchání)",e:"Tiskové barvy: azurová, purpurová, žlutá a černá. Barvy pohlcují část světla. Bílou dává papír.",k:[[8, "Dva světy: sčítání světla a odčítání barev", "#modely"], [9, "Subtraktivní míchání barev (CMY, CMYK)", "#a-subtraktivni"], [16, "CMYK – popis", "#a3"], [16, "Subtraktivní míšení (CMY, CMYK)", "#a6"]],
+{id:"cmyk",t:"CMYK (subtraktivní míchání)",e:"Tiskové barvy: azurová, purpurová, žlutá a černá. Barvy pohlcují část světla. Bílou dává papír.",k:[[8, "Dva světy: sčítání světla a odčítání barev", "#modely"], [9, "Subtraktivní míchání barev (CMY, CMYK)", "#a-subtraktivni"], [16, "CMYK – popis", "#a3"], [16, "Subtraktivní míšení (CMY, CMYK)", "#a6"], [8, "Čtyřbarvotisk – princip", "#ctyrbarvotisk"]],
  i:`<g style="mix-blend-mode:multiply"><circle cx="50" cy="32" r="18" fill="#00a3e0"/><circle cx="70" cy="32" r="18" fill="#e5007d"/><circle cx="60" cy="50" r="18" fill="#ffd500"/></g>`},
 {id:"cerna-k",t:"Černá K",e:"Čtvrtá tisková barva. Azurová, purpurová a žlutá dají dohromady jen tmavě hnědou, proto se přidává černá. Dává hlubokou černou a ostrý text.",k:[[8, "Proč má CMYK čtvrtou barvu, černou (K)", "#cmyk"], [9, "Proč se přidává černá K", "#a-cerna"]],
  i:`<circle cx="20" cy="36" r="9" class="c"/><text x="33" y="40" class="t">+</text><circle cx="46" cy="36" r="9" class="m"/><text x="59" y="40" class="t">+</text><circle cx="72" cy="36" r="9" class="y"/><text x="84" y="40" class="t">=</text><circle cx="104" cy="36" r="10" fill="#4a3426"/><text x="104" y="62" text-anchor="middle" class="ts">hnědá</text>`},
@@ -415,6 +415,8 @@ const P = [
 {id:"delta-e",t:"ΔE (delta E)",s:"delta E",e:"Číslo, které říká, jak moc se od sebe liší dvě barvy. Když je ΔE kolem 1, rozdíl skoro nevidíme.",k:[[9, "Měření barev", "#a-mereni"], [10, "Výpočty krok za krokem", "#vypocty"]],
  i:`<rect x="10" y="18" width="36" height="40" fill="#e5007d"/><rect x="74" y="18" width="36" height="40" fill="#d8007a"/><text x="60" y="44" text-anchor="middle" font-size="16" class="t">ΔE</text><text x="60" y="72" text-anchor="middle" class="ts">rozdíl barev</text>`},
 /* --- Téma 11: Computer to…, tisk z hloubky --- */
+{id:"ctyrbarvotisk",t:"Čtyřbarvotisk",e:"Tisk barevné předlohy jen čtyřmi tiskovými barvami C, M, Y, K. Odstíny vznikají překrýváním barevných kanálů (výtažků) s různým procentuálním zastoupením barvy, například světle žlutozelená = C 20 %, M 0 %, Y 50 %, K 2 %.",k:[[8,"Čtyřbarvotisk – princip","#ctyrbarvotisk"],[6,"Jak vznikají barevné výtažky (separace)","#vytazky"],[16,"CMYK – popis","#a3"]],
+ i:`${[["var(--c)",20,4],["var(--m)",0,30],["var(--y)",50,56],["var(--k)",2,82]].map(([c,p,x],n)=>`<rect x="${x}" y="10" width="22" height="22" class="w"/>${p?[0,1,2].map(a=>[0,1,2].map(b=>`<circle cx="${x+4+a*7}" cy="${14+b*7}" r="${(7*Math.sqrt(p/100/Math.PI)).toFixed(2)}" style="fill:${c}"/>`).join("")).join(""):""}<text x="${x+11}" y="44" text-anchor="middle" class="ts">${"CMYK"[n]} ${p} %</text>`).join("")}<rect x="40" y="52" width="40" height="22" rx="3" style="fill:#c8f57d;stroke:#999"/><text x="60" y="66" text-anchor="middle" class="ts">odstín</text>`},
 {id:"ctf",t:"CtF (Computer to Film)",e:"Z počítače na film. Laser v osvitové jednotce nejdřív osvítí průhledný film. Přes film se pak UV světlem zkopíruje obraz na tiskovou desku. Jsou to dva kroky, proto CtF dnes nahradilo CtP.",k:[[11, "Computer to Film (CtF) – z počítače na film", "#a-ctf"], [21, "Výroba pozitivní ofsetové desky technologií CtF", "#o2"], [23, "CtF – výroba desky přes film", "#f4"]],
  i:`${monitor(2,14)}${ar(55,33,67)}<rect x="68" y="16" width="18" height="32" fill="#cfd8e3" stroke="#333" stroke-width="1.2"/><rect x="72" y="22" width="10" height="9" class="k"/>${ar(88,33,99)}<rect x="100" y="16" width="17" height="32" class="b" opacity=".75"/><text x="77" y="62" text-anchor="middle" class="ts">film</text><text x="108" y="62" text-anchor="middle" class="ts">deska</text><text x="60" y="76" text-anchor="middle" class="ts">2 kroky</text>`},
 {id:"ctprint",t:"CtPrint (Computer to Print)",e:"Z počítače přímo do tiskového stroje. Buď se tisková deska osvítí laserem až ve stroji (digitalizovaný tisk), nebo se tiskne úplně bez desky (digitální tisk).",k:[[11, "Computer to print (CtPrint) – z počítače přímo do tisku", "#a-ctpr"]],
@@ -662,7 +664,7 @@ const P = [
 /* ===== ZOBRAZENÍ ===== */
 const col = new Intl.Collator("cs",{sensitivity:"base"});
 P.sort((a,b)=>col.compare(a.s||a.t,b.s||b.t));
-const norm = s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm = s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 const firstLetter = t=>{const u=t.toUpperCase();if(u.startsWith("CH"))return "Ch";const c=u[0];const m={"Á":"A","É":"E","Ě":"E","Í":"I","Ó":"O","Ú":"U","Ů":"U","Ý":"Y","Ď":"D","Ť":"T","Ň":"N"};return m[c]||c;};
 const fragEnc = s=>encodeURIComponent(s).replace(/-/g,"%2D");
 const link = ([n,h,x])=>`${BASE}${T[n][0]}/`+(x&&x[0]==="#"?x:`#:~:text=${fragEnc(x||h)}`);
@@ -687,7 +689,7 @@ function render(){
     const kde=[...p.k].sort((a,b)=>a[0]-b[0]).map(k=>`<a href="${link(k)}"><b>Téma ${k[0]}</b> · ${k[1]}</a>`).join("");
     html+=`<article class="card" id="${p.id}"><div class="pic"><svg viewBox="0 0 120 80" role="img" aria-label="${p.t}">${p.i}</svg></div><div><h2>${p.t}</h2><p>${p.e}</p><div class="kde"><span>Kde se to učí:</span>${kde}</div></div></article>`;
   }
-  list.innerHTML=html||`<div class="none">Nic jsem nenašel. Zkus jiné slovo.</div>`;
+  list.innerHTML=html||`<div class="none">Nic jsem nenašel. Zkus jen začátek slova (např. „karusel“).</div>`;
   document.getElementById("abc").innerHTML=letters.map(L=>`<a href="#pismeno-${L}">${L}</a>`).join("");
   info.textContent=topic?`Téma ${topic} · ${T[topic][1]}: ${items.length} pojmů`:`Celkem ${items.length} pojmů z témat 1–25`;
 }
@@ -702,7 +704,9 @@ function openHash(){
   if(el){pad();el.scrollIntoView({block:"start",behavior:"instant"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2500);}
 }
 
-document.getElementById("q").addEventListener("input",e=>{query=e.target.value;render();});
+const qEl=document.getElementById("q");
+function onSearch(){query=qEl.value;if(query.trim()&&topic!==0){topic=0;chips();}render();}
+["input","keyup","search","change"].forEach(ev=>qEl.addEventListener(ev,onSearch));
 const up=document.getElementById("up");
 window.addEventListener("scroll",()=>{up.style.display=scrollY>600?"block":"none";});
 up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
